@@ -1,0 +1,145 @@
+.user-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #2B2D31;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 20;
+  margin-left: -72px;
+  width: calc(100% + 72px);
+}
+
+.user-panel-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.user-panel-avatar-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+}
+
+.user-panel-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.user-panel-avatar.guru-avatar {
+  background: rgba(34, 197, 94, 0.18);
+  color: #7df7a8;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.35), 0 0 12px rgba(34, 197, 94, 0.15);
+}
+
+.user-panel-avatar.siswa-avatar {
+  background: rgba(0, 198, 255, 0.18);
+  color: #8ce4ff;
+  box-shadow: 0 0 0 2px rgba(0, 198, 255, 0.35), 0 0 12px rgba(0, 198, 255, 0.15);
+}
+
+.user-panel-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.user-panel-avatar-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  border-radius: 10px;
+}
+
+.user-panel-avatar-overlay svg {
+  color: #fff;
+}
+
+.user-panel-avatar-btn:hover .user-panel-avatar {
+  transform: scale(1.05);
+}
+
+.user-panel-avatar-btn:hover .user-panel-avatar-overlay {
+  opacity: 1;
+}
+
+.user-panel-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.user-panel-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-normal);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-panel-role {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-panel-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.user-panel-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--interactive-normal);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.user-panel-btn:hover {
+  background: var(--background-modifier-hover);
+  color: var(--interactive-hover);
+}
+
+.user-panel-btn.logout:hover {
+  color: #ff8f8f;
+  background: rgba(239, 68, 68, 0.12);
+}

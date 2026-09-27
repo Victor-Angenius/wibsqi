@@ -1,0 +1,414 @@
+.siswa-page {
+  position: relative;
+  min-height: 100vh;
+  background: var(--bg-primary);
+}
+
+.siswa-layout {
+  min-height: 100vh;
+  animation: siswaSceneIn 0.45s ease-out both;
+}
+
+
+
+.siswa-modal-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 24px;
+  background: rgba(4, 7, 15, 0.5);
+  backdrop-filter: blur(8px);
+  z-index: 30;
+  overflow-y: auto;
+}
+
+.siswa-modal-content {
+  width: 100%;
+  max-width: 500px;
+  margin: auto 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(31, 34, 41, 0.98), rgba(24, 27, 32, 0.96));
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.28);
+  animation: siswaModalIn 0.22s ease-out both;
+}
+
+.siswa-profile-modal {
+  max-width: 640px;
+}
+
+.siswa-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 24px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.siswa-modal-header h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  color: #f7f9fc;
+}
+
+.siswa-modal-header p {
+  margin: 0;
+  color: rgba(233, 239, 247, 0.68);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.siswa-close-modal {
+  border: 0;
+  background: transparent;
+  color: rgba(233, 239, 247, 0.65);
+  cursor: pointer;
+}
+
+.siswa-close-modal:hover {
+  color: #ffffff;
+}
+
+.siswa-modal-form {
+  padding: 22px 24px 24px;
+}
+
+.siswa-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.siswa-form-group {
+  margin-bottom: 16px;
+}
+
+.siswa-form-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #f0f4fb;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.siswa-form-group input,
+.siswa-form-group select,
+.siswa-form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  background: #14171d;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.siswa-form-group textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.siswa-form-group input:focus,
+.siswa-form-group select:focus,
+.siswa-form-group textarea:focus {
+  outline: none;
+  border-color: rgba(0, 198, 255, 0.8);
+  box-shadow: 0 0 0 3px rgba(0, 198, 255, 0.12);
+}
+
+.siswa-class-preview,
+.siswa-empty-state {
+  margin-top: 18px;
+  padding: 16px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.siswa-class-preview h3,
+.siswa-empty-state h3 {
+  margin: 0 0 8px;
+  color: #f7f9fc;
+  font-size: 16px;
+}
+
+.siswa-class-preview p,
+.siswa-empty-state p {
+  margin: 0;
+  color: rgba(233, 239, 247, 0.76);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.siswa-class-preview span {
+  display: inline-block;
+  margin-top: 10px;
+  color: #93d8ff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.siswa-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.siswa-cancel-btn,
+.siswa-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 120px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.siswa-cancel-btn {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: #d5deea;
+}
+
+.siswa-cancel-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.siswa-submit-btn {
+  border: 0;
+  background: linear-gradient(135deg, #23a559, #1fd46f);
+  color: #08120b;
+  font-weight: 700;
+}
+
+.siswa-submit-btn:hover {
+  filter: brightness(1.05);
+}
+
+/* Avatar Upload Modern Styles */
+.avatar-upload-section {
+  display: flex;
+  justify-content: center;
+  padding: 8px 0;
+}
+
+.avatar-preview-wrapper {
+  position: relative;
+}
+
+.avatar-preview-container {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.avatar-preview-container.has-image {
+  box-shadow: 0 0 0 4px rgba(0, 198, 255, 0.2), 0 8px 32px rgba(0, 198, 255, 0.15);
+}
+
+.avatar-preview-container.has-image:hover {
+  box-shadow: 0 0 0 4px rgba(0, 198, 255, 0.35), 0 8px 32px rgba(0, 198, 255, 0.25);
+}
+
+.avatar-preview-container.placeholder {
+  background: linear-gradient(135deg, rgba(0, 198, 255, 0.08), rgba(0, 114, 255, 0.08));
+  border: 2px dashed rgba(0, 198, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.avatar-preview-container.placeholder:hover {
+  background: linear-gradient(135deg, rgba(0, 198, 255, 0.12), rgba(0, 114, 255, 0.12));
+  border-color: rgba(0, 198, 255, 0.5);
+  transform: scale(1.02);
+}
+
+.avatar-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.avatar-preview-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.avatar-preview-container.has-image:hover .avatar-preview-overlay {
+  opacity: 1;
+}
+
+.avatar-change-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.avatar-change-label svg {
+  color: #fff;
+}
+
+.avatar-remove-fab {
+  display: none;
+}
+
+.avatar-remove-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  background: rgba(239, 68, 68, 0.08);
+  color: #ff9ea2;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.avatar-remove-btn:hover {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+.avatar-placeholder-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  padding: 12px;
+}
+
+.avatar-placeholder-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(0, 198, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(0, 198, 255, 0.7);
+}
+
+.avatar-placeholder-text {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(233, 239, 247, 0.8);
+}
+
+.avatar-placeholder-hint {
+  font-size: 10px;
+  color: rgba(233, 239, 247, 0.45);
+}
+
+@keyframes siswaSceneIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes siswaModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 1200px) {
+  .siswa-layout {
+    display: grid;
+    grid-template-columns: 72px 240px minmax(0, 1fr);
+  }
+
+  .siswa-layout .right-sidebar {
+    display: none;
+  }
+
+  .siswa-profile-card {
+    left: 88px;
+    max-width: 360px;
+  }
+}
+
+@media (max-width: 840px) {
+  .siswa-layout {
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+
+  .siswa-layout .channel-sidebar {
+    display: none;
+  }
+
+  .siswa-profile-card {
+    left: 16px;
+    right: 16px;
+    bottom: 84px;
+    max-width: none;
+    flex-wrap: wrap;
+  }
+
+  .siswa-profile-edit {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .siswa-modal-overlay {
+    padding: 16px;
+  }
+
+  .siswa-modal-header,
+  .siswa-modal-form {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .siswa-modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .siswa-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .siswa-cancel-btn,
+  .siswa-submit-btn {
+    width: 100%;
+  }
+}

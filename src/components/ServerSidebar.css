@@ -1,0 +1,100 @@
+.server-icon {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  cursor: pointer;
+  group: hover;
+}
+
+.icon-wrapper {
+  width: 48px;
+  height: 48px;
+  border-radius: 24px;
+  background-color: var(--bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease-out;
+  color: var(--text-normal);
+  overflow: hidden;
+}
+
+.home-icon {
+  background: var(--gradient-ai);
+  color: white;
+}
+
+.server-icon:hover .icon-wrapper {
+  border-radius: 16px;
+  background-color: var(--accent-primary);
+  color: white;
+}
+
+.server-icon.active .icon-wrapper {
+  border-radius: 16px;
+}
+
+.mapel-emoji {
+  font-size: 24px;
+}
+
+.server-indicator {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 8px;
+  background-color: var(--text-normal);
+  border-radius: 0 4px 4px 0;
+  transition: all 0.2s ease-out;
+  opacity: 0;
+}
+
+.server-icon:hover .server-indicator {
+  height: 20px;
+  opacity: 1;
+}
+
+.server-icon.active .server-indicator {
+  height: 40px;
+  opacity: 1;
+}
+
+.server-separator {
+  height: 2px;
+  width: 32px;
+  background-color: var(--divider);
+  margin: 4px 0;
+  border-radius: 1px;
+}
+
+.add-server .icon-wrapper {
+  background-color: rgba(35, 165, 89, 0.1);
+  color: #23A559;
+}
+
+.add-server:hover .icon-wrapper {
+  background-color: #23A559;
+  color: white;
+}
+.add-server:hover .icon-wrapper svg {
+  color: white !important;
+}
+
+.star-icon .icon-wrapper {
+  background-color: rgba(245, 158, 11, 0.1);
+  color: #f59e0b;
+}
+
+.star-icon:hover .icon-wrapper {
+  background-color: #f59e0b;
+  color: white;
+}
+
+.star-icon.active .icon-wrapper {
+  background-color: #f59e0b;
+  color: white;
+  box-shadow: 0 0 15px rgba(245, 158, 11, 0.4);
+}

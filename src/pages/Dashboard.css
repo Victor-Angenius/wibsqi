@@ -1,0 +1,72 @@
+.dashboard-layout {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background-color: var(--bg-primary);
+}
+
+/* Base styles for sidebars */
+.server-sidebar {
+  width: 72px;
+  background-color: var(--bg-tertiary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0;
+  gap: 8px;
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.channel-sidebar {
+  width: 240px;
+  background-color: var(--bg-secondary);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  border-right: 1px solid var(--divider);
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-primary);
+  min-width: 0;
+  /* Important for flex children to truncate text */
+}
+
+.right-sidebar {
+  width: 300px;
+  background-color: var(--bg-floating);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  border-left: 1px solid var(--divider);
+  padding: 16px;
+  height: 100%;
+  overflow-y: auto;
+}
+
+/* Deploy-safe overrides: ensure panels render the same as local builds.
+   These increase selector specificity to prevent accidental hiding or
+   ordering issues in production bundles. Keep minimal and targeted. */
+.dashboard-layout .server-sidebar {
+  display: flex !important;
+  width: 72px !important;
+  background-color: var(--bg-tertiary) !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  padding: 12px 0 !important;
+  gap: 8px !important;
+  z-index: 10 !important;
+}
+
+.dashboard-layout .main-content {
+  display: flex !important;
+  flex: 1 1 0% !important;
+  flex-direction: column !important;
+  background-color: var(--bg-primary) !important;
+  min-width: 0 !important;
+}
