@@ -12,6 +12,10 @@ dist
 dist-ssr
 *.local
 
+# Environment variables — JANGAN commit API key!
+.env
+.env.*
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
