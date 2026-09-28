@@ -85,7 +85,7 @@ export default function AIPersonaSettings() {
   };
 
   const playSampleVoice = () => {
-    const utterance = new SpeechSynthesisUtterance("Halo, saya asisten AI Wibsqii. Apakah suara saya terdengar jelas?");
+    const utterance = new SpeechSynthesisUtterance("Halo, saya asisten AI Wibsqi. Apakah suara saya terdengar jelas?");
     if (aiPersona.voiceUri) {
       const selectedVoice = voices.find(v => v.voiceURI === aiPersona.voiceUri);
       if (selectedVoice) utterance.voice = selectedVoice;

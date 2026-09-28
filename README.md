@@ -1,8 +1,8 @@
-# 📚 Wibsqii — Platform E-Learning dengan AI Assistant
+# 📚 Wibsqi — Platform E-Learning dengan AI Assistant
 
 > **Live Demo:** [wibsqi.vercel.app](https://wibsqi.vercel.app) · **Repo:** [github.com/Victor-Angenius/wibsqi](https://github.com/Victor-Angenius/wibsqi) · Proyek Lomba Agentic AI UBM
 
-**Wibsqii** adalah platform e-learning berbasis web dengan tampilan mirip **Discord**, dibangun dengan **React + Vite**. Menghubungkan **Admin, Guru, dan Siswa** dalam satu ruang belajar digital lengkap dengan **AI Assistant (Wibsqi AI)** berbasis **Google Gemini**.
+**Wibsqi** adalah platform e-learning berbasis web dengan tampilan mirip **Discord**, dibangun dengan **React + Vite**. Menghubungkan **Admin, Guru, dan Siswa** dalam satu ruang belajar digital lengkap dengan **AI Assistant (Wibsqi AI)** berbasis **Google Gemini**.
 
 | Aspek | Keterangan |
 |---|---|
