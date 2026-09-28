@@ -7,7 +7,7 @@
 | Aspek | Keterangan |
 |---|---|
 | **Stack** | React 19 + Vite 8 + React Router 7 |
-| **AI** | Google Gemini 2.5 Flash (+ fallback model otomatis) |
+| **AI** | Google Gemini 3.8 Flash (+ fallback model otomatis) |
 | **Backend** | ❌ 100% client-side |
 | **Penyimpanan** | `localStorage` browser (JSON) |
 | **Hosting** | Vercel — auto-deploy dari branch `master` |
@@ -109,7 +109,7 @@ Project ini terhubung ke GitHub (branch `master`) — setiap `git push` **otomat
 
 ## 🤖 Catatan Teknis AI
 
-- Model yang dipakai: **`gemini-2.5-flash`** dengan **fallback otomatis** ke `gemini-flash-latest` lalu `gemini-2.0-flash` jika model ternyata sudah di-retire / kuota habis (404/400/429) — jadi chatbot tidak mati hanya karena satu model dihentikan Google.
+- Model yang dipakai: **`gemini-3.8-flash`** dengan **fallback otomatis** ke `gemini-flash-latest` → `gemini-2.5-flash` → `gemini-2.0-flash` jika model ternyata sudah di-retire (404), kuota habis (429), atau server overload (503) — jadi chatbot tidak mati hanya karena satu model bermasalah.
 - Request dikirim ke `generativelanguage.googleapis.com/v1beta` dengan header `x-goog-api-key`.
 - `thinkingConfig.thinkingBudget = 0` dipakai di model 2.5 agar kuota token tidak habis untuk proses internal.
 
@@ -125,4 +125,4 @@ Project ini terhubung ke GitHub (branch `master`) — setiap `git push` **otomat
 
 ## 🧰 Teknologi
 
-[React 19](https://react.dev) · [Vite 8](https://vite.dev) · [React Router 7](https://reactrouter.com) · [lucide-react](https://lucide.dev) · [react-draggable](https://www.npmjs.com/package/react-draggable) · [Google Gemini API](https://ai.google.dev) (`gemini-2.5-flash`) · Web Speech API (TTS) · localStorage
+[React 19](https://react.dev) · [Vite 8](https://vite.dev) · [React Router 7](https://reactrouter.com) · [lucide-react](https://lucide.dev) · [react-draggable](https://www.npmjs.com/package/react-draggable) · [Google Gemini API](https://ai.google.dev) (`gemini-3.8-flash`) · Web Speech API (TTS) · localStorage

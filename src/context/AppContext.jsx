@@ -1887,9 +1887,10 @@ export const AppProvider = ({ children }) => {
       // Add current question
       contents.push({ role: 'user', parts: [{ text: normalized }] });
       // Daftar model dengan fallback otomatis: jika sebuah model sudah
-      // di-retire Google (404), dicoba model berikutnya secara berurutan.
+      // di-retire Google (404), kuota habis (429), atau server overload (503),
+      // dicoba model berikutnya secara berurutan.
       // Alias "gemini-flash-latest" selalu menunjuk model Flash stabil terbaru.
-      const GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.0-flash'];
+      const GEMINI_MODELS = ['gemini-3.8-flash', 'gemini-flash-latest', 'gemini-2.5-flash', 'gemini-2.0-flash'];
 
       let data = null;
       let lastStatus = null;
@@ -1923,9 +1924,14 @@ export const AppProvider = ({ children }) => {
         console.warn(`Gemini model "${model}" gagal (HTTP ${lastStatus}):`, errorBody);
 
         // 404 = model tidak ditemukan/di-retire, 400 = config tidak didukung,
-        // 429 = kuota model itu habis → semua dicoba ke model berikutnya.
+        // 408/429/500/503 = timeout/kuota/overload → semua dicoba ke model berikutnya.
         // 401/403 = API key salah → langsung berhenti (mencoba model lain tak berguna).
-        if (![404, 400, 429].includes(response.status)) break;
+        if (![400, 404, 408, 429, 500, 503].includes(response.status)) break;
+
+        // Jeda singkat sebelum mencoba model berikutnya (kecuali di model terakhir)
+        if (model !== GEMINI_MODELS[GEMINI_MODELS.length - 1]) {
+          await new Promise(resolve => setTimeout(resolve, 800));
+        }
       }
 
       if (!data) {
