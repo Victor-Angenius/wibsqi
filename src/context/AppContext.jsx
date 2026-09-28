@@ -1886,23 +1886,51 @@ export const AppProvider = ({ children }) => {
 
       // Add current question
       contents.push({ role: 'user', parts: [{ text: normalized }] });
-      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents,
-          generationConfig: {
-            temperature: 0.7,
-            maxOutputTokens: 500,
-          }
-        })
-      });
+      // Daftar model dengan fallback otomatis: jika sebuah model sudah
+      // di-retire Google (404), dicoba model berikutnya secara berurutan.
+      // Alias "gemini-flash-latest" selalu menunjuk model Flash stabil terbaru.
+      const GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.0-flash'];
 
-      if (!response.ok) {
-        throw new Error(`API Error: ${response.status}`);
+      let data = null;
+      let lastStatus = null;
+      for (const model of GEMINI_MODELS) {
+        const generationConfig = {
+          temperature: 0.7,
+          maxOutputTokens: 1024,
+        };
+        // Nonaktifkan "thinking" di Gemini 2.5 agar kuat token tidak habis
+        // untuk proses internal dan jawaban tidak kosong.
+        if (model.startsWith('gemini-2.5')) {
+          generationConfig.thinkingConfig = { thinkingBudget: 0 };
+        }
+
+        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': apiKey
+          },
+          body: JSON.stringify({ contents, generationConfig })
+        });
+
+        if (response.ok) {
+          data = await response.json();
+          break;
+        }
+
+        lastStatus = response.status;
+        const errorBody = await response.text().catch(() => '');
+        console.warn(`Gemini model "${model}" gagal (HTTP ${lastStatus}):`, errorBody);
+
+        // 404 = model tidak ditemukan/di-retire, 400 = config tidak didukung,
+        // 429 = kuota model itu habis → semua dicoba ke model berikutnya.
+        // 401/403 = API key salah → langsung berhenti (mencoba model lain tak berguna).
+        if (![404, 400, 429].includes(response.status)) break;
       }
 
-      const data = await response.json();
+      if (!data) {
+        throw new Error(`API Error: ${lastStatus || 'tanpa respons'} (semua model Gemini gagal)`);
+      }
       let answerText = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Maaf, saya tidak mengerti. Coba tanyakan lagi.';
 
       // --- AI COMMAND PARSER ---
@@ -2024,7 +2052,7 @@ export const AppProvider = ({ children }) => {
       const errorMessage = {
         id: Date.now() + 1,
         sender: 'ai',
-        text: 'Maaf, terjadi kesalahan saat menghubungi server AI. Mohon periksa koneksi internet atau konfigurasi API Key Anda.',
+        text: `Maaf, terjadi kesalahan saat menghubungi server AI (${error.message}). Mohon periksa koneksi internet atau konfigurasi API Key Anda.`,
         createdAt: makeTimestamp()
       };
 
