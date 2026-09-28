@@ -318,7 +318,7 @@ const generatePrompt = ({
     ? announcements.map(a => `- ${a.title} (${a.createdAt})`).join('\n')
     : 'Tidak ada pengumuman terbaru.';
 
-  let systemContext = `Anda adalah Wibsqi AI, asisten virtual cerdas yang terintegrasi penuh ke platform Wibsqii. 
+  let systemContext = `Anda adalah Wibsqi AI, asisten virtual cerdas yang terintegrasi penuh ke platform Wibsqi. 
 Waktu Sekarang: ${dateFormatted}, pukul ${timeFormatted}.
 
 KEPRIBADIAN:
@@ -373,7 +373,7 @@ ${announcementsText}
 JUMLAH SISWA: ${studentCount} orang.
 `;
   } else {
-    systemContext += 'Pengguna belum masuk ke dalam kelas spesifik. Berikan bantuan umum tentang platform Wibsqii.';
+    systemContext += 'Pengguna belum masuk ke dalam kelas spesifik. Berikan bantuan umum tentang platform Wibsqi.';
   }
 
   systemContext += `\nInstruksi Tambahan:
